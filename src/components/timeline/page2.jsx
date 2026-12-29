@@ -1,10 +1,10 @@
 "use client";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import usp1 from "@/images/genEngOne.png";
-import usp2 from "@/images/building.png";
-import usp3 from "@/images/solar.png";
-import usp4 from "@/images/furniture.png";
+import usp1 from "@/images/genEngOne.webp";
+import usp2 from "@/images/building.webp";
+import usp3 from "@/images/solar.webp";
+import usp4 from "@/images/furniture.webp";
 import styles from "@/components/timeline/time.module.css";
 
 const cardVariant = {
@@ -17,7 +17,7 @@ const cards = [
     img: usp1,
     title: "General Engineering",
     subtitle: "Forging the Backbone of Industry",
-    body: "Our aluminium extrusion empower precision and resilience in a range of engineering applications. From robust framework to intricate machine components, we deliver tailored solutions that ensure strength, reliability, and efficiency in every project, helping our B2B partners innovate with confidence.",
+    body: "Our aluminium extrusions empower precision and resilience in a range of engineering applications. From robust framework to intricate machine components, we deliver tailored solutions that ensure strength, reliability, and efficiency in every project, helping our B2B partners innovate with confidence.",
   },
   {
     img: usp2,
@@ -44,9 +44,9 @@ const Page2 = () => {
     <div className={styles.display}>
       <div className={styles.first_timeline_outer}>
         <div className={styles.first_timeline_inner}>
-          <h1>
-            <div className={styles.timeline_animation_text}>Our Expertise</div>
-          </h1>
+          <div>
+            <h2 className={styles.timeline_animation_text}>Our Expertise</h2>
+          </div>
           <div className={styles.timeline_animation_text_One}>
             <p>Crafting Aluminium. Elevating Enterprises.</p>
           </div>
@@ -63,7 +63,7 @@ const Page2 = () => {
                   <div className={styles.img_main_outer}>
                     <Image src={card.img} alt={card.title} className={styles.img_main} />
                   </div>
-                  <h2 className={styles.twoo}>{card.title}</h2>
+                  <h3 className={styles.twoo}>{card.title}</h3>
                   <p className={styles.contentInner}>{card.subtitle}</p>
                   <p className={styles.timeline_sec_comment}>{card.body}</p>
                 </motion.div>

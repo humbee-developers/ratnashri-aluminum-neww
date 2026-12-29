@@ -1,5 +1,5 @@
 import styles from "@/components/navbar/nav/Link/link.module.css"
-import Link from 'next/link';
+import Link from "@/components/PlainLink";
 import { motion } from 'framer-motion';
 import { slide, scale } from '../../anim';
 

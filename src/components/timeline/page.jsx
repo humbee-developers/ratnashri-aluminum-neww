@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useEffect } from "react";
 import { motion } from "framer-motion";
+import { createFrameLoader } from "@/lib/frameLoader";
 import styles from "@/components/timeline/time.module.css";
 
 const cardVariant = {
@@ -12,7 +13,7 @@ const CARDS = [
   {
     title: "General Engineering",
     sub:   "Forging the Backbone of Industry",
-    body:  "Our aluminium extrusion empower precision and resilience in a range of engineering applications. From robust framework to intricate machine components, we deliver tailored solutions that ensure strength, reliability, and efficiency in every project, helping our B2B partners innovate with confidence.",
+    body:  "Our aluminium extrusions empower precision and resilience in a range of engineering applications. From robust framework to intricate machine components, we deliver tailored solutions that ensure strength, reliability, and efficiency in every project, helping our B2B partners innovate with confidence.",
   },
   {
     title: "Architecture",
@@ -40,13 +41,13 @@ const frameUrl = (i) =>
 const Home = () => {
   const wrapperRef  = useRef(null);
   const canvasRef   = useRef(null);
-  const imagesRef   = useRef([]);
   const frameRef    = useRef(0); // current frame index
   const rafRef      = useRef(null);
 
   useEffect(() => {
     const canvas  = canvasRef.current;
     const ctx     = canvas.getContext("2d");
+    let loader = null;
 
     // ── Canvas sizing ─────────────────────────────────────────────
     const sizeCanvas = () => {
@@ -61,8 +62,9 @@ const Home = () => {
 
     // ── Draw ──────────────────────────────────────────────────────
     function drawFrame() {
-      const img = imagesRef.current[frameRef.current];
-      if (!img || !img.complete || !img.naturalWidth) return;
+      loader?.paint();
+    }
+    function paintImage(img) {
       const w     = canvas.width;
       const h     = canvas.height;
       const scale = Math.min(w / img.naturalWidth, h / img.naturalHeight);
@@ -74,14 +76,14 @@ const Home = () => {
       ctx.drawImage(img, x, y, fw, fh);
     }
 
-    // ── Preload all frames ────────────────────────────────────────
-    for (let i = 0; i < FRAME_COUNT; i++) {
-      const img = new Image();
-      imagesRef.current.push(img);
-      img.onload = () => { if (i === 0) drawFrame(); };
-      img.src = frameUrl(i);
-    }
-    requestAnimationFrame(drawFrame);
+    // ── Frames load when the section is near the viewport ─────────
+    loader = createFrameLoader({
+      count: FRAME_COUNT,
+      url: frameUrl,
+      target: wrapperRef.current,
+      getFrame: () => frameRef.current,
+      draw: paintImage,
+    });
 
     // ── Scroll handler — directly maps scroll progress → frame ────
     const onScroll = () => {
@@ -107,6 +109,7 @@ const Home = () => {
     onScroll(); // sync on mount
 
     return () => {
+      loader.destroy();
       window.removeEventListener("resize", sizeCanvas);
       window.removeEventListener("scroll", onScroll);
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
@@ -123,9 +126,8 @@ const Home = () => {
             initial={{ opacity: 0, y: 80 }}
             whileInView={{ opacity: 1, y: 0, transition: { duration: 2 } }}
             viewport={{ once: true }}
-            className={styles.timeline_animation_text}
           >
-            Our Expertise
+            <h2 className={styles.timeline_animation_text}>Our Expertise</h2>
           </motion.div>
           <div className={styles.timeline_animation_text_One}>
             <p>Crafting Aluminium. Elevating Enterprises.</p>
@@ -140,7 +142,7 @@ const Home = () => {
                   whileInView="visible"
                   viewport={{ once: true, amount: 0.2 }}
                 >
-                  <h2 className={styles.twoo}>{card.title}</h2>
+                  <h3 className={styles.twoo}>{card.title}</h3>
                   <p className={styles.contentInner}>{card.sub}</p>
                   <p className={styles.timeline_sec_comment}>{card.body}</p>
                 </motion.div>
@@ -161,7 +163,7 @@ const Home = () => {
           From robust standard sections to complex custom profiles, our advanced
           facility near Ahmedabad delivers reliability across every extrusion.
           We partner with top architects, OEMs, infrastructure developers, and
-          manufacturers with tailored solutions for
+          manufacturers to supply tailored aluminium profiles and sections.
         </p>
       </div>
     </div>

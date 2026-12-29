@@ -59,13 +59,13 @@ function BrochureForm() {
       <Toaster position="top-right" reverseOrder={false} />
       <div className="BrochureInner">
         <div className="BrochureInnerContent">
-          <motion.p
+          <motion.h2
             initial={{ opacity: 0, y: 80 }}
             whileInView={{ opacity: 1, y: 0, transition: { duration: 2 } }}
             viewport={{ once: true }}
           >
             Download Brochure
-          </motion.p>
+          </motion.h2>
         </div>
 
         <div className="BrochureInput">

@@ -1,7 +1,5 @@
 import "./differenceSection.scss";
-import Image from "next/image";
 import { motion } from "framer-motion";
-import bgImage from "../../images/sec1.png"; // Use your desired background image
 
 function DifferenceSection() {
   return (
@@ -22,7 +20,7 @@ function DifferenceSection() {
           viewport={{ once: true }}
           className="HeadingSec"
         >
-          <p>Our Difference</p>
+          <h2>Our Difference</h2>
         </motion.div>
         <div className="ContentSec">
           <p>Trusted by Visionaries. Proven by Performance.</p>
@@ -49,7 +47,7 @@ function DifferenceSection() {
                 }}
                 viewport={{ once: true }}
               >
-                <h2>10+</h2>
+                <div className="statValue">10+</div>
                 <p>Years of Experience</p>
               </motion.div>
             </div>
@@ -71,7 +69,7 @@ function DifferenceSection() {
                 }}
                 viewport={{ once: true }}
               >
-                <h2>$20+</h2>
+                <div className="statValue">$20+</div>
                 <p>Million Turnover</p>
               </motion.div>
             </div>
@@ -93,7 +91,7 @@ function DifferenceSection() {
                 }}
                 viewport={{ once: true }}
               >
-                <h2>500+</h2>
+                <div className="statValue">500+</div>
                 <p>Happy Customers</p>
               </motion.div>
             </div>
@@ -115,7 +113,7 @@ function DifferenceSection() {
                 }}
                 viewport={{ once: true }}
               >
-                <h2>10+</h2>
+                <div className="statValue">10+</div>
                 <p>Quality Checkpoints</p>
               </motion.div>
             </div>

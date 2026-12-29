@@ -8,7 +8,7 @@ body {
   padding: 0;
   // background-color: white;
   max-width: 100vw;
-  background-image: url("../images/Home_new_bg.png");
+  background-image: url("../images/Home_new_bg.webp");
   // background-size: 100% 100%;
   background-attachment: fixed; 
    background-position: center center; 
@@ -32,40 +32,40 @@ html {
 @font-face {
   font-family: "LatoBlack";
   src: local("LatoBlack"),
-    url("../../src/fonts/Lato-Black.ttf") format("truetype");
+    url("../../src/fonts/Lato-Black.woff2") format("woff2");
   font-weight: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "BlackItalic";
   src: local("BlackItalic"),
-    url("../../src/fonts/Lato-BlackItalic.ttf") format("truetype");
+    url("../../src/fonts/Lato-BlackItalic.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
   font-family: "LatoBold";
   src: local("LatoBold"),
-    url("../../src/fonts/Lato-Bold.ttf") format("truetype");
+    url("../../src/fonts/Lato-Bold.woff2") format("woff2");
   font-display: swap;
   font-weight: normal;
 }
 @font-face {
   font-family: "LatoItalic";
   src: local("LatoItalic"),
-    url("../../src/fonts/Lato-Italic.ttf") format("truetype");
+    url("../../src/fonts/Lato-Italic.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
   font-family: "LatoLight";
   src: local("LatoLight"),
-    url("../../src/fonts/Lato-Light.ttf") format("truetype");
+    url("../../src/fonts/Lato-Light.woff2") format("woff2");
   font-display: swap;
   font-weight: normal;
 }
 @font-face {
   font-family: "LatoRegular";
   src: local("LatoRegular"),
-    url("../../src/fonts/Lato-Regular.ttf") format("truetype");
+    url("../../src/fonts/Lato-Regular.woff2") format("woff2");
   font-display: swap;
 }
 

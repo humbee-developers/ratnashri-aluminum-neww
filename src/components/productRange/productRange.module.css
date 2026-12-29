@@ -1,0 +1,73 @@
+.range {
+  padding: 100px 50px 20px;
+}
+.heading {
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.25;
+  background: linear-gradient(90deg, rgba(5, 132, 199, 1) 0%, rgba(2, 64, 97, 1) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin: 40px 0 30px;
+}
+.column h3 {
+  font-size: 25px;
+  color: #024061;
+  margin-bottom: 12px;
+}
+.column li {
+  font-size: 20px;
+  line-height: 1.5;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(5, 132, 199, 0.2);
+}
+.link {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 8px;
+  color: #fff;
+  background: linear-gradient(90deg, #0584c7 0%, #024061 100%);
+}
+.faq {
+  margin-top: 60px;
+}
+.faq details {
+  border-bottom: 1px solid rgba(5, 132, 199, 0.2);
+  padding: 18px 0;
+}
+.faq summary {
+  cursor: pointer;
+  color: #024061;
+}
+.faq summary h3 {
+  display: inline;
+  font-size: 22px;
+}
+.faq p {
+  font-size: 18px;
+  line-height: 1.6;
+  padding-top: 12px;
+  max-width: 75ch;
+}
+@media (max-width: 767px) {
+  .range {
+    padding: 60px 30px 20px;
+  }
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .heading {
+    font-size: 30px;
+  }
+  .column li {
+    font-size: 17px;
+  }
+  .faq summary h3 {
+    font-size: 19px;
+  }
+}

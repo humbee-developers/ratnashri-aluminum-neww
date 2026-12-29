@@ -9,7 +9,7 @@ import youtube from "../../images/youtube.svg";
 import whatsapp from "../../images/whatsapp.svg";
 import linkedin from "../../images/linkedin.svg";
 import Logo1 from "../../images/LogoFin.svg";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 // import { Link, useLocation } from "react-router-dom";
 // import Form from "../form/Form";
 const Footer = () => {
@@ -142,7 +142,7 @@ const Footer = () => {
               className="copyright_text"
             >
               <Link href={"/"}>
-                <Image src={Logo1} alt="none" className="LogoFinal" />
+                <Image src={Logo1} alt="Ratnashri Aluminium" className="LogoFinal" />
               </Link>
               <div className="copyright_textMain">
                 <p className="copyright_textOne">

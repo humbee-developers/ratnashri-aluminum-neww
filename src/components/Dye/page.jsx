@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useEffect } from "react";
 import { motion } from "framer-motion";
+import { createFrameLoader } from "@/lib/frameLoader";
 import styles from "@/components/Dye/dye.module.css";
 import "./precisionSectionDye.scss";
 
@@ -13,13 +14,13 @@ const frameUrl = (index) =>
 const AirpodsAnimation = () => {
   const wrapperRef = useRef(null);
   const canvasRef  = useRef(null);
-  const imagesRef  = useRef([]);
   const frameRef   = useRef(0);
   const rafRef     = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx    = canvas.getContext("2d");
+    let loader = null;
 
     const sizeCanvas = () => {
       canvas.width  = canvas.parentElement.clientWidth || window.innerWidth;
@@ -30,8 +31,9 @@ const AirpodsAnimation = () => {
     window.addEventListener("resize", sizeCanvas);
 
     function drawFrame() {
-      const img = imagesRef.current[frameRef.current];
-      if (!img || !img.complete || !img.naturalWidth) return;
+      loader?.paint();
+    }
+    function paintImage(img) {
       const w     = canvas.width;
       const h     = canvas.height;
       const scale = Math.min(w / img.naturalWidth, h / img.naturalHeight);
@@ -43,13 +45,13 @@ const AirpodsAnimation = () => {
       ctx.drawImage(img, x, y, fw, fh);
     }
 
-    for (let i = 0; i < FRAME_COUNT; i++) {
-      const img = new Image();
-      imagesRef.current.push(img);
-      img.onload = () => { if (i === 0) drawFrame(); };
-      img.src = frameUrl(i);
-    }
-    requestAnimationFrame(drawFrame);
+    loader = createFrameLoader({
+      count: FRAME_COUNT,
+      url: frameUrl,
+      target: wrapperRef.current,
+      getFrame: () => frameRef.current,
+      draw: paintImage,
+    });
 
     const onScroll = () => {
       const wrapper = wrapperRef.current;
@@ -70,6 +72,7 @@ const AirpodsAnimation = () => {
     onScroll();
 
     return () => {
+      loader.destroy();
       window.removeEventListener("resize", sizeCanvas);
       window.removeEventListener("scroll", onScroll);
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
@@ -87,8 +90,10 @@ const AirpodsAnimation = () => {
               viewport={{ once: true }}
               className="PrecisionHeadingSec"
             >
-              <p style={{ display: "block" }}>Precision Dies.</p>
-              <p style={{ display: "inline-block" }}>Seamless Extrusions.</p>
+              <h2>
+                <span style={{ display: "block" }}>Precision Dies.</span>{" "}
+                <span style={{ display: "inline-block" }}>Seamless Extrusions.</span>
+              </h2>
             </motion.div>
           </div>
           <canvas className={styles.canvas_factory_settings} ref={canvasRef} />

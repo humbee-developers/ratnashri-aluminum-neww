@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
@@ -9,10 +9,10 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "./blogs.scss";
-import ImageBlog1 from "@/images/blog1.jpg";
-import ImageBlog2 from "@/images/blog2.jpg";
-import ImageBlog3 from "@/images/blogthree.jpg";
-import ImageBlog4 from "@/images/blog4.jpg";
+import ImageBlog1 from "@/images/blog1.webp";
+import ImageBlog2 from "@/images/blog2.webp";
+import ImageBlog3 from "@/images/blogthree.webp";
+import ImageBlog4 from "@/images/blog4.webp";
 
 const blogData = [
   {
@@ -50,7 +50,7 @@ export default function Blogs() {
   return (
     <section className="blogs" id="blogs-section">
       <div className="BlogsContainer">
-        <motion.div
+        <motion.h2
           initial={{
             opacity: 0,
             y: 80,
@@ -66,7 +66,7 @@ export default function Blogs() {
           className="heading"
         >
           Latest Blogs
-        </motion.div>
+        </motion.h2>
         {/* <h2 className="blogs__title">Latest in Technology</h2> */}
         <Swiper
           modules={[Navigation, Pagination, Autoplay]}
