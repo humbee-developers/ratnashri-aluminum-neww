@@ -50,9 +50,9 @@ const Footer = () => {
               <div className="f3">
                 <Link href="https://ratnashri.co.in/quality-assurance/">Quality Assurance</Link>
               </div>
-              {/* <div className="f3">
-                <Link href="/">Blogs</Link>
-              </div> */}
+              <div className="f3">
+                <Link href="https://ratnashri.co.in/blogs/">Blogs</Link>
+              </div>
               <div className="f3">
                 <Link href="https://ratnashri.co.in/contact-us/">Contact Us</Link>
               </div>

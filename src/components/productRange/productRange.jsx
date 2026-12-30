@@ -6,23 +6,23 @@ const RANGES = [
   {
     title: "Architectural aluminium sections",
     items: [
-      "Curtain wall sections",
-      "Door and partition sections",
-      "Sliding window series",
-      "Casement series",
-      "Kitchen profile sections",
-      "Modular furniture sections",
+      ["Curtain wall sections", "curtain-wall-sections"],
+      ["Door and partition sections", "door-partition-sections"],
+      ["Sliding window series", "general-sliding-series"],
+      ["Casement series", "casement-series"],
+      ["Kitchen profile sections", "kitchen-profile-sections"],
+      ["Modular furniture sections", "modular-furniture-sections"],
     ],
   },
   {
     title: "Industrial aluminium profiles",
     items: [
-      "Solar module sections",
-      "Heat sink sections",
-      "Bus body sections",
-      "Elevator sections",
-      "HVAC sections",
-      "LED sections",
+      ["Solar module sections", "solar-module-sections"],
+      ["Heat sink sections", "heat-sink-sections"],
+      ["Bus body sections", "bus-body-sections"],
+      ["Elevator sections", "elevator-sections"],
+      ["HVAC sections", "hvac-sections"],
+      ["LED sections", "led-sections"],
     ],
   },
 ];
@@ -53,8 +53,10 @@ export default function ProductRange() {
           <div key={range.title} className={styles.column}>
             <h3>{range.title}</h3>
             <ul>
-              {range.items.map((item) => (
-                <li key={item}>{item}</li>
+              {range.items.map(([name, slug]) => (
+                <li key={slug}>
+                  <a href={`${PRODUCTS_URL}${slug}/`}>{name}</a>
+                </li>
               ))}
             </ul>
           </div>
