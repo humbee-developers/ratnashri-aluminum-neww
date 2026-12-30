@@ -1,8 +1,9 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { motion } from "framer-motion";
 import ScrollTrigger from "gsap/ScrollTrigger";
+import { createFrameLoader } from "@/lib/frameLoader";
 import styles from "@/components/factory/factory.module.css";
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,13 +12,10 @@ const AirpodsAnimation = ({ loadImage }) => {
   const canvasRef = useRef(null);
   const textRef = useRef(null);
   const contextRef = useRef(null);
-  const imagesRef = useRef([]);
   const airpodsRef = useRef({ frame: 0 });
-  const [loading, setLoading] = useState(true);
 
   // const [imgLoad, setImgLoad] = useState(true);
   // console.log(loadImage(imgLoad));
-  console.log("factory loading", loading);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -94,54 +92,20 @@ const AirpodsAnimation = ({ loadImage }) => {
       `https://storage.googleapis.com/dweck-cdn/ratnashri/compressed/Mobile_Frames/${(index + 0).toString().padStart(3, "0")}.webp`;
     // https://plywoodassets.royaletouche.com/assets/newframes/factoryzoom/F000.webp
     // https://plywoodassets.royaletouche.com/assets/compressed/factoryzoom/F000.jpg
-    let imgL = [];
-
-    for (let i = 0; i < frameCount; i++) {
-      let img = new Image();
-      img.src = currentFrame(i);
-      imagesRef.current.push(img);
-      imgL.push(img.src);
-      // fetch(img.src)
-      //   .then((res) => res.statusText)
-      //   .then((data) => console.log("data", setImgLoad(data)))
-      //   .catch((error) => console.error("error", error));
-    }
-    // imgL.map((imageUrl) => {
-    //   return new Promise((resolve) => {
-    //     const img = new Image();
-    //     img.src = imageUrl;
-    //     img.onload = () => resolve();
-    //   });
-    // });
-
-    // Promise.all(imgL).then(() => {
-    //   setLoading(false);
-    // });
-
-    const loadImages = async () => {
-      try {
-        const loadImagePromises = imgL.map((imageUrl) => {
-          return new Promise((resolve) => {
-            const img = new Image();
-            img.src = imageUrl;
-            img.onload = () => resolve();
-          });
-        });
-
-        await Promise.all(loadImagePromises);
-        setLoading(false);
-      } catch (error) {
-        console.error("Error loading images:", error);
-        // Handle error loading images
-      }
-    };
-    loadImages();
-
-    console.log(imgL);
+    const loader = createFrameLoader({
+      count: frameCount,
+      url: currentFrame,
+      target: section,
+      getFrame: () => Math.round(airpodsRef.current.frame),
+      draw: (img) => {
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(img, 0, 0, canvas.width, canvas.height);
+      },
+    });
 
     gsap
       .timeline({
-        onUpdate: render,
+        onUpdate: loader.paint,
         scrollTrigger: {
           trigger: section,
           pin: true,
@@ -156,29 +120,12 @@ const AirpodsAnimation = ({ loadImage }) => {
         duration: 1,
       });
 
-    if (imagesRef.current[0].complete) {
-      render();
-    } else {
-      imagesRef.current[0].onload = render;
-    }
-
-    function render() {
-      context.clearRect(0, 0, canvas.width, canvas.height);
-      context.drawImage(
-        imagesRef.current[airpodsRef.current.frame],
-        0,
-        0,
-        canvas.width,
-        canvas.height
-      );
-    }
-
     return () => {
+      loader.destroy();
       window.removeEventListener("resize", setCanvasSize);
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     };
   }, []);
-  console.log(loading ? "Loading" : "Complate");
   // console.log(loadImage(loading));
 
   const phrase =
@@ -253,7 +200,7 @@ const AirpodsAnimation = ({ loadImage }) => {
           viewport={{ once: true }}
           // className="PrecisionHeadingSec"
         >
-          <p className={styles.PrecisionHeadingSec} style={{ display: "block" }}>Engineered to perfection</p>
+          <h2 className={styles.PrecisionHeadingSec} style={{ display: "block" }}>Engineered to perfection</h2>
          </motion.div>
       </div>
         <canvas

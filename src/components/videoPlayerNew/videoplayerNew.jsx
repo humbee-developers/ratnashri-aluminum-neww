@@ -1,16 +1,13 @@
 "use client";
 import { motion } from "framer-motion";
-import ReactPlayer from "react-player";
-import { useRef, useState } from "react";
+import Image from "next/image";
+import { useState } from "react";
+import poster from "@/images/film-poster.webp";
 import styles from "@/components/videoPlayerNew/videoplayerNew.module.css";
 
 export default function VideoPlayer() {
-  // const playerRef = useRef(null);
-  // const [isPlaying, setIsPlaying] = useState(false);
-
-  // const togglePlayPause = () => {
-  //   setIsPlaying((prev) => !prev);
-  // };
+  // YouTube's player is only requested once someone presses play.
+  const [isPlaying, setIsPlaying] = useState(false);
 
   return (
     <div>
@@ -20,36 +17,35 @@ export default function VideoPlayer() {
         viewport={{ once: true }}
         className={styles.containerOneText}
       >
-        <p className={styles.containerOneInner}>
+        <h2 className={styles.containerOneInner}>
           How We Shape Aluminium Inside Ratnashri Aluminium
-        </p>
+        </h2>
       </motion.div>
 
-      <div className={styles.containerOne}
-       
-      >
-        {/* <ReactPlayer
-          ref={playerRef}
-          
-          url="https://www.youtube.com/watch?v=fzXZr_L6sAM"
-          playing={isPlaying}
-          controls={true}
-          width="100%"
-          height="100%"
-          className={styles.video}
-        /> */}
-        <ReactPlayer
-          className={styles.video}
-          controls={true}
-          width="100%"
-          height="100%"
-          // playing={true}
-          src="https://www.youtube.com/watch?v=qThH76yTfsU"
-        />
-
-        {/* <button className={styles.playButton} onClick={togglePlayPause}>
-          {isPlaying ? "❚❚" : "▶"}
-        </button> */}
+      <div className={styles.containerOne}>
+        {isPlaying ? (
+          <iframe
+            className={styles.player}
+            src="https://www.youtube.com/embed/qThH76yTfsU?autoplay=1&rel=0"
+            title="Ratnashri Aluminium corporate film"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+          />
+        ) : (
+          <button
+            type="button"
+            className={styles.posterButton}
+            onClick={() => setIsPlaying(true)}
+            aria-label="Play the Ratnashri Aluminium corporate film"
+          >
+            <Image
+              src={poster}
+              alt="Ratnashri Aluminium extrusion plant seen from above"
+              className={styles.poster}
+            />
+            <span className={styles.playIcon} aria-hidden="true" />
+          </button>
+        )}
       </div>
     </div>
   );

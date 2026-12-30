@@ -23,7 +23,7 @@
       @media (max-width: 575px) {
         padding-top: 50px;
       }
-      p {
+      h2 {
         font-size: 50px;
         font-weight: 700;
         color: rgb(2, 64, 97);
@@ -116,7 +116,7 @@
       }
 
       .centeredText {
-        background-image: url("../../images/border-img.png");
+        background-image: url("../../images/border-img.webp");
         background-repeat: no-repeat;
         background-size: 100% 100%;
         padding: 100px 100px;
@@ -133,7 +133,8 @@
           padding: 80px;
         }
 
-        h2 {
+        .statValue {
+          font-weight: 700;
           font-size: 60px;
           margin: 0;
           letter-spacing: 0.7px;

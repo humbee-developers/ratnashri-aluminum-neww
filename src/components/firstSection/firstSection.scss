@@ -32,7 +32,26 @@
       padding: 0 30px;
     }
     
+    .HeroTitle {
+      font-size: inherit;
+      font-weight: inherit;
+      // Movement only: fading in from opacity 0 would delay Largest Contentful Paint.
+      animation: heroRise 0.8s ease-out 0.7s backwards;
+    }
+    .HeroSub {
+      margin-top: 24px;
+      max-width: 620px;
+      font-size: 20px;
+      line-height: 1.5;
+      color: rgba(53, 53, 53, 1);
+      @media(max-width: 475px){
+        font-size: 16px;
+        margin-top: 16px;
+      }
+    }
+
     .InnerWapper {
+      display: block;
       font-size: 60px;
       width: 70%;
       font-weight: 500;
@@ -55,5 +74,16 @@
     #Wrap{
       font-weight: 800;
     }
+  }
+}
+
+@keyframes heroRise {
+  from {
+    transform: translateY(40px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .FirstSectionWarpper .InnerSectionWrapper .HeroTitle {
+    animation: none;
   }
 }

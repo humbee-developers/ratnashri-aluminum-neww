@@ -3,55 +3,43 @@ import styled from "styled-components";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
+import { BROCHURE_URL, saveBrochureRequest, warmUpSpamCheck } from "@/lib/brochure";
 
 function BrochureForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
+  const [done, setDone] = useState(false);
 
-  const handleDownload = async () => {
-    if (!name || !email) {
-      toast.error("Please fill in both name and email.");
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (loading) return;
+    setLoading(true);
+
+    const result = await saveBrochureRequest({ name: name.trim(), email: email.trim() });
+    setLoading(false);
+
+    if (result === "invalid") {
+      toast.error("Please check your name and email address.");
       return;
     }
 
-    setLoading(true);
+    // Visitors get the brochure even if saving their details failed.
+    const link = document.createElement("a");
+    link.href = BROCHURE_URL;
+    link.download = "Ratnashri-Brochure.pdf";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setDone(true);
 
-    try {
-      const res = await fetch("/api/sendToSheet", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ name, email }),
-      });
-
-      const responseData = await res.json();
-      console.log("🟢 Response from Google Apps Script:", responseData);
-
-      if (res.ok && responseData.status === "ok") {
-        toast.success("Downloaded successful! 🎉"); 
-
-        // PDF download
-        const link = document.createElement("a");
-        link.href = "/ratnashri-brochure.pdf";
-        link.download = "Ratnashri-Brochure.pdf";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-
-        // Clear form fields
-        setName("");
-        setEmail("");
-      } else {
-        toast.error("Submission failed. Please try again.");
-      }
-    } catch (error) {
-      console.error("🔴 Submission failed:", error);
-      toast.error("Something went wrong. Please try again.");
+    if (result === "saved") {
+      toast.success("Thank you! Your brochure is downloading.");
+      setName("");
+      setEmail("");
+    } else {
+      toast("Your brochure is downloading, but we could not save your details. Please email sales@ratnashri.co.in to hear from us.", { duration: 8000 });
     }
-
-    setLoading(false);
   };
 
   return (
@@ -59,23 +47,29 @@ function BrochureForm() {
       <Toaster position="top-right" reverseOrder={false} />
       <div className="BrochureInner">
         <div className="BrochureInnerContent">
-          <motion.p
+          <motion.h2
             initial={{ opacity: 0, y: 80 }}
             whileInView={{ opacity: 1, y: 0, transition: { duration: 2 } }}
             viewport={{ once: true }}
           >
             Download Brochure
-          </motion.p>
+          </motion.h2>
         </div>
 
-        <div className="BrochureInput">
+        <form className="BrochureInput" onSubmit={handleSubmit} onFocus={warmUpSpamCheck}>
           <StyledWrapper>
             <div className="coolinput">
-              <label className="text" htmlFor="name">Name*</label>
+              <label className="text" htmlFor="brochure-name">Name*</label>
               <input
                 className="input"
+                id="brochure-name"
                 name="name"
                 type="text"
+                autoComplete="name"
+                maxLength={400}
+                pattern=".*\S.*"
+                title="Please enter your name"
+                required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
               />
@@ -84,11 +78,15 @@ function BrochureForm() {
 
           <StyledWrapper>
             <div className="coolinput">
-              <label className="text" htmlFor="email">Email*</label>
+              <label className="text" htmlFor="brochure-email">Email*</label>
               <input
                 className="input"
+                id="brochure-email"
                 name="email"
                 type="email"
+                autoComplete="email"
+                maxLength={400}
+                required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
@@ -96,13 +94,19 @@ function BrochureForm() {
           </StyledWrapper>
 
           <div>
-            <button className="button" onClick={handleDownload} disabled={loading}>
+            <button className="button" type="submit" disabled={loading}>
               <span className="button-content">
-                {loading ? "Downloading..." : "Download"}
+                {loading ? "Please wait..." : "Download"}
               </span>
             </button>
           </div>
-        </div>
+        </form>
+
+        {done && (
+          <p className="BrochureFallback">
+            Download did not start? <a href={BROCHURE_URL} target="_blank" rel="noopener">Open the brochure</a>
+          </p>
+        )}
       </div>
     </div>
   );

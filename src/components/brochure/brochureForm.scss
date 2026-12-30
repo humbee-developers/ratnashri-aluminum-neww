@@ -13,7 +13,7 @@
     background-color: #edf3fa;
   }
   .BrochureInnerContent {
-    p {
+    h2 {
       font-size: 50px;
       font-weight: 700;
      
@@ -33,6 +33,14 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 10px;
+    }
+  }
+  .BrochureFallback {
+    margin-top: 1rem;
+    font-size: 14px;
+    color: #003e5e;
+    a {
+      text-decoration: underline;
     }
   }
   /* From Uiverse.io by Madflows */
